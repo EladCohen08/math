@@ -1,0 +1,33 @@
+name: Lean proofs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    name: ${{ matrix.result }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        result:
+          - furedi-sali-conjecture-14
+          - furedi-sali-lovasz-sharp
+          - abkv-economical-covers
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build (Mathlib cache, then lake build)
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: ${{ matrix.result }}/lean
+          build: true
+          test: false
+          lint: false
+          use-mathlib-cache: true
+
+      - name: Axiom audit
+        run: scripts/audit.sh ${{ matrix.result }}/lean

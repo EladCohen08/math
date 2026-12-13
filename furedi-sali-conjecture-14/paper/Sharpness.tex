@@ -1,0 +1,239 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scale=.90]{tgheros}
+\usepackage{microtype,graphicx,xcolor,fancyhdr}
+\usepackage[left=26mm,right=26mm,top=26mm,bottom=26mm,headheight=23pt,headsep=18pt,footskip=28pt]{geometry}
+\definecolor{ink}{HTML}{172B40}
+\definecolor{accent}{HTML}{174F91}
+\definecolor{soft}{HTML}{455D73}
+\definecolor{wash}{HTML}{EBF3FC}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=accent,
+ pdftitle={Sharpness of the partition-critical bound}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{accent}\textbf{Extremal combinatorics}\enspace\textcolor{soft}{/}\enspace Set systems}
+\fancyhead[R]{\sffamily\small\color{soft}Private draft\enspace $\cdot$\enspace 12 December 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{soft}Sharpness of the partition-critical bound}
+\fancyfoot[R]{\sffamily\small\color{accent}\textbf{\thepage}\enspace\textcolor{soft}{/ 6}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .5pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.7pt}
+\linespread{1.083}\raggedbottom
+\newcommand{\topic}[1]{\par\addvspace{9pt}{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\heading}[1]{{\sffamily\bfseries\fontsize{20}{23}\selectfont #1\par}\nobreak}
+\newcommand{\labelled}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\mend}{\unskip\nobreak\hfill\textcolor{accent}{$\square$}}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{10pt}
+\colorbox{wash}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}#1\end{minipage}}\endgroup\par}
+\usepackage{booktabs}
+\usepackage{tikz}
+\definecolor{rust}{HTML}{B34724}
+\newcommand{\fs}{\href{https://doi.org/10.1016/j.ejc.2011.09.023}{[FS]}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\bb}{\mathbb{F}_2}
+\newcommand{\sect}[1]{{\sffamily\small\bfseries\color{accent}#1\par}\nobreak}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\begin{document}\color{ink}
+\sect{EXTREMAL COMBINATORICS \enspace / \enspace RESEARCH NOTE}
+{\sffamily\bfseries\fontsize{23}{27}\selectfont
+Sharpness of the partition-critical bound\par}
+{\large\color{soft}A counterexample to Conjecture 14 of Füredi and Sali\par}
+\medskip
+\labelled{Abstract.} A sequence of distinct $k$-sets comes with a prescribed bipartition on each set. Each prescription must be realized by a coloring of the ground set that avoids all earlier prescriptions. We attain the polynomial upper bound for every fixed $k$ and all sufficiently large orders. The construction packs several families of alternating patterns on a line. For $k=4,5$ we determine the maximum at every order.
+
+\topic{1 \quad The problem and the result}
+For $n\ge1$ write $[n]=\{0,\ldots,n-1\}$. Choose distinct $k$-sets $E_1,\ldots,E_t\subseteq[n]$ and subsets $A_i\subseteq E_i$. A coloring with red set $C$ realizes prescription $i$ if
+\[
+ C\cap E_i=A_i\quad\text{or}\quad ([n]\setminus C)\cap E_i=A_i .
+\]
+The two colors are interchangeable. An empty side is allowed. In a \emph{partition-critical} family, for each $i$ a coloring $C_i$ realizes $i$ and avoids every $j<i$. Write $p_k(n)$ for the largest such $t$, following \fs, Definition 6 and Section 4.
+
+\boxit{\labelled{Theorem 1.} For $k\ge1$ and $n\ge 2^{k-1}+k-1$,
+\[
+ p_k(n)=f(n,k):=\sum_{d=0}^{k-1}\binom{n-1}{d}.
+\]
+For every $n\ge1$ and $k\in\{4,5\}$, $p_k(n)=\min\bigl\{\binom nk,f(n,k)\bigr\}$.}
+
+Füredi and Sali proved the upper bound and obtained a gap of $O_k(n^{k-4})$ for fixed $k\ge4$. They conjectured a matching positive lower bound on the gap. Theorem 1 makes the gap eventually zero for each such $k$. We read the reversed arguments of $f$ in Conjecture 14 according to the definition in Section 4.
+
+\topic{The upper bound of Füredi and Sali}
+Here is their polynomial argument over $\bb$. Flip each witness so that vertex $0$ has color zero. For the prescribed bits $a_v$ on $E_i$ use the polynomial
+\[
+ D_i(x)=\prod_{v\in E_i}(1+x_v+a_v)+\prod_{v\in E_i}(x_v+a_v).
+\]
+It detects the two orientations. The degree-$k$ terms cancel. On setting $x_0=0$ the remaining monomials lie in a space of dimension at most $f(n,k)$. Evaluation on the witnesses is triangular with diagonal ones, hence the $D_i$ are independent. Distinctness also gives $t\le\binom nk$. \mend
+
+\newpage
+\sect{THE CONSTRUCTION \enspace / \enspace LOCAL STEP}
+\heading{2 \quad Count the changes of color}
+
+Fix a nonempty ordered list $L$ of $n$ distinct vertices. The number $\ch(w)$ of changes of a binary word $w$ counts consecutive unequal pairs. Restricting a word to an ordered subset can only decrease this number. If equality holds, the first and last selected colors agree with the respective endpoints of the full word. These facts follow by counting changes in each gap.
+
+\begin{center}
+\begin{tikzpicture}[x=1.01cm,y=0.85cm,font=\sffamily\small]
+\draw[soft!45,line width=.8pt] (0,0)--(7,0);
+\foreach \i/\col/\txt in {0/accent/0,1/accent/0,2/accent/0,3/rust/1,4/accent/0,5/rust/1,6/rust/1,7/rust/1}{
+  \fill[\col] (\i,0) circle (7.6pt);
+  \node[white] at (\i,0) {\txt};
+  \node[soft,font=\sffamily\scriptsize] at (\i,.62) {\i};
+}
+\foreach \i in {2,3,4,5}{\draw[ink,line width=.75pt] (\i,0) circle (10.3pt);}
+\foreach \i in {2.5,3.5,4.5}{\draw[rust,thick] (\i,-.12)--(\i,.12);}
+\node[anchor=east,soft] at (-.55,.62) {Vertex};
+\node[anchor=east,soft] at (-.55,0) {Witness};
+\node[anchor=west,accent] at (7.6,0) {$\ch=3$};
+\end{tikzpicture}
+
+{\small\color{soft}The selected set $\{2,3,4,5\}$ sees all three changes in the word $00010111$.}
+\end{center}
+
+\labelled{Layers.} A row is an edge together with its witness. Its prescription is the restriction of the witness to that edge, up to color reversal. A \emph{layer} of type $(k,d)$, $0\le d<k$, is a partition-critical list of $\binom{n-1}{d}$ rows on $k$-sets, each with exactly $d$ changes both in its witness and on its edge. This is the number of words with $d$ changes up to reversal, since the change positions determine the word up to its initial color.
+
+Call $d=k-1$ the \emph{top layer}. A \emph{full family} has one layer for each $0\le d<k$ with disjoint collections of edges. Listing them in decreasing $d$ works. A witness with fewer changes cannot realize an earlier prescription with more changes. The aim is therefore to build a full family. Disjointness throughout concerns the sets of edges. Vertices may be shared.
+
+\topic{Adding a vertex at one end}
+Place $v$ at the left end. Every old row extends by giving $v$ the first color of its witness and leaving the edge alone. For rows where we include $v$ in the new edge, we can either copy the first color or flip it. Copying preserves the change count and flipping adds one, on both the word and the edge. This uses the endpoint observation above. Within each list all earlier tests remain valid by restriction to the old line.
+
+\labelled{Joining two lists.} To build level $d>0$, first use rows with $d$ old changes and no new change. Then use rows with $d-1$ old changes and a flip at $v$. In the second list every witness has too few changes on the old line to realize a first-list prescription. Provided the supports are distinct, this gives the desired length
+\[
+ \binom{n-1}{d}+\binom{n-1}{d-1}=\binom nd .
+\]
+At $d=0$ use the first list alone. The same argument works at the right end.
+
+\boxit{\labelled{Where collisions arise.} Suppose two old rows use the same set $T$ with different splits. Adding $v$ to both rows would repeat the edge $T\cup\{v\}$. The next lemma lets us build separate lists from disjoint sets of available edges.}
+
+\newpage
+\sect{THE CONSTRUCTION \enspace / \enspace DISJOINT EDGES}
+\heading{3 \quad Packing the top layers}
+
+\labelled{Lemma 2 (extension).} Start with a nonempty interval $L$ and attach a list $X$ at one end. Specify which $k$-sets of the combined line are allowed. Suppose that for each $S\subseteq X$ with $|S|<k$, the $(k-|S|)$-sets $T$ of $L$ for which $T\cup S$ is allowed contain a top layer. Then the allowed edges contain a top layer on the combined line.
+
+\labelled{Proof.} Induct on $|X|$, simultaneously for every $k$. For $X=\varnothing$ use the hypothesis with $S=\varnothing$. Otherwise remove the outermost vertex $v$. On the shorter line the first list consists of a top layer of allowed $k$-sets, available by induction using $S$ omitting $v$. Keep these edges unchanged.
+
+For $k>1$ the second list uses a top layer of $(k-1)$-sets whose union with $\{v\}$ is allowed. Induction supplies it using $S$ containing $v$. Include $v$ in each edge and flip. Section 2 joins the lists. Membership of $v$ separates their edges. For $k=1$ keep just the first list. \mend
+
+\boxit{\labelled{Lemma 3.} Let $m$ be a power of two. On any line of length at least $m2^{k-1}$ there are $m$ pairwise edge-disjoint top layers of uniformity $k$.}
+
+\labelled{Proof.} For $k=1$ choose $m$ different singletons with constant witnesses. For $m=1$ one unrestricted top layer exists on any nonempty line. Start at a single vertex with the singleton layer at $k=1$ and empty layers at larger $k$, then use Section 2 at each added vertex, keeping old top edges and flipping when adjoining the new vertex to the next smaller uniformity.
+
+Induct on $k$, and at fixed $k$ on the exponent of $m$. For $k,m\ge2$ split the line into two intervals $A,B$, each of length at least $(m/2)2^{k-1}=m2^{k-2}$. Use labels in $\mathbb Z/m\mathbb Z$. By induction each interval supports $m/2$ disjoint top $k$-layers. Give these distinct labels, using the first half of the labels in $A$ and the second half in $B$.
+
+For each $1\le j<k$, induction gives $m$ disjoint top $j$-layers on each interval. Give their edges the $m$ distinct labels according to layer, assigning unused $j$-sets arbitrarily. Denote the two label functions by $\alpha,\beta$. Label every crossing $k$-set $E$ by
+\[
+                  \alpha(E\cap A)+\beta(E\cap B)\pmod m.
+\]
+Fix a label assigned to $A$. Apply Lemma 2 from $A$ with the edges of this label allowed. The empty $S$ uses its original layer. For any nonempty $S\subseteq B$ of size below $k$, use the layer in $A$ labeled by the target minus $\beta(S)$. The argument from $B$ handles the other labels. Each resulting layer has its own label, so no edge is used twice. \mend
+
+\topic{Why the sum of labels works}
+For $m=2$, one family begins on the left and one on the right. On a crossing edge the first family uses equal labels and the second uses unequal labels. Fixing either half of an edge therefore leaves a whole layer of choices on the other half for each family. This is the property needed for extension in both directions.
+
+\newpage
+\sect{PROOF OF THE MAIN THEOREM}
+\heading{4 \quad Filling all the lower layers}
+
+\labelled{Lemma 4.} If $m$ is a power of two and $n\ge m2^{k-1}+k-1$, a line of length $n$ supports $m$ full families of uniformity $k$ with pairwise disjoint edge sets.
+
+\labelled{Proof.} Induct on $k$, allowing all $m$. Singletons give the base case. For $k\ge2$, remove the first vertex $v$. On the remaining $n-1$ vertices take
+\[
+ \begin{array}{ll}
+ H_1,\ldots,H_m & \text{disjoint top layers of uniformity }k,\\
+ P_1,\ldots,P_m,\ Q_1,\ldots,Q_m & \text{disjoint full families of uniformity }k-1.
+ \end{array}
+\]
+Lemma 3 supplies the first line. The second comes from induction, since
+$n-1\ge (2m)2^{k-2}+k-2$. Fix $i$. Write $P_i[d]$ and $Q_i[d]$ for their layers with $d$ changes. Build each new layer by reading one row of the table from left to right.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Changes} & \textbf{First list, copy at $v$} & \textbf{Second list, flip at $v$}\\
+\midrule
+$d=k-1$ & $H_i$, keep the edges & $Q_i[k-2]$, add $v$\\
+$0<d<k-1$ & $P_i[d]$, add $v$ & $Q_i[d-1]$, add $v$\\
+$d=0$ & $P_i[0]$, add $v$ & Empty\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Section 2 gives the witness condition and the exact length of each layer. Edges omitting $v$ are distinct because the $H_i$ are disjoint. For edges containing $v$, deleting $v$ recovers an edge of a unique $P_i$ or $Q_i$ in a unique layer. Each such edge is used once. This proves the lemma. \mend
+
+\topic{Consequences}
+With $m=1$, concatenating the layers gives $f(n,k)$ distinct edges. The upper bound on page 1 proves the first assertion of Theorem 1. In particular the deficit $f(n,k)-p_k(n)$ vanishes for all sufficiently large $n$ at each fixed $k\ge4$, contrary to the proposed $\Omega(n^{k-4})$.
+
+\labelled{Extending an example.} If a line of length $n$ already has full families of uniformities $k$ and $k-1$, a full $k$-family exists on $n+1$ vertices. Keep the $d$th layer of the old $k$-family as the first list at every level. Append level $d-1$ of the smaller family with $v$ added and its color flipped when $d>0$. The two lists are distinguished by membership of $v$. This lets a single small example improve the starting point of the theorem.
+
+\boxit{\labelled{Scope.} The prescribed splits can vary with the edge. If every prescribed split has to be monochromatic, this becomes a different extremal problem. The construction uses alternating patterns throughout its top layer.}
+
+\newpage
+\sect{FINITE CASES \enspace / \enspace VERIFICATION}
+\heading{5 \quad Four vertices per edge}
+
+For $n=7$ the first list below realizes all $\binom74=35$ edges. Restriction to the edges inside any smaller vertex set, with the witnesses restricted accordingly, gives every edge for $n<7$. The second list is a full family for $n=8$, with layer lengths $35,21,7,1$. Since Lemma 4 supplies a full triple family for each $n\ge6$, the extension on page 4 works from $8$ onward. The two upper bounds on page 1 now give Theorem 1 for $k=4$ at every order.
+
+\topic{Two short certificates}
+Read each four-digit hexadecimal entry as two bytes $e,x$. Bit $i$ denotes vertex $i$, with vertex zero in the least significant bit. The first byte is the edge mask and the second is the red set of its witness. The prescription is the restriction of $x$ to $e$. Thus \code{3CE8} is the example on page 2. Read across, then down.
+
+\sect{SEVEN VERTICES \enspace / \enspace 35 ROWS}
+{\small\ttfamily\color{ink}\obeylines
+741F 660F 6C05 650D 552F 473F 4D3D 4E36 562E 5C24
+5922 5A21 7803 3C23 1E3C 1D3E 6A11 0F30 2D12 4B32
+6913 2E2C 3329 3A1B 1B3A 7228 272A 3518 712B 1709
+630B 3934 2B38 3619 530A
+}
+\sect{EIGHT VERTICES \enspace / \enspace 64 ROWS}
+{\small\ttfamily\color{ink}\obeylines
+3CE8 5CC8 6CD8 3AEC 39EE 9C88 AC98 74D0 B490 D8B0
+D4B8 72DC 71DE B29C B19E 36E4 35E6 33E2 D2BC D1BE
+E1A0 CA8C 9ACC 59CE 56C4 65C6 63C2 A684 8EF4 4DF6
+2BF2 C98E A586 C382 87FA F060 CC78 B820 0F02 6930
+6638 6A3C A970 C540 1D08 4E18 1E0C 2E1C 8B7C 2704
+7810 1B06 170E 2D1E 4B3E A37E 93FE 8DFC E4C0 53E0
+E8F0 96F8 AA80 5500
+}
+
+\labelled{Checks.} Each list has distinct first bytes of weight four. For every earlier $(e,x)$ and later $(g,y)$, compute the bitwise mask $e\mathbin{\&}(x\mathbin{\mathrm{xor}}y)$. It is neither $0$ nor $e$, excluding both orientations. In the second list count changes in $x$ along all eight positions and along the positions selected by $e$. The two counts agree, taking values $3,2,1,0$ in successive blocks of the stated lengths. These checks use only the displayed bytes. \mend
+
+
+\topic{Formal verification of the four-element case}
+The proof files also contain direct certificates for the intermediate sizes. The checker in \code{PathVerify.lean} proves that the two mask conditions enforce distinct supports and the witness condition. Applying it to \code{PathFour.lean} covers $n\le10$. The general theorem applies for $n\ge11$.
+
+\newpage
+\sect{FINITE CASES \enspace / \enspace EXTENSION FROM ELEVEN VERTICES}
+\heading{6 \quad Five vertices per edge}
+
+The two bounds exchange roles between ten and eleven vertices. The general construction on page 4 applies from $20$ vertices. We close the interval in between with one example that can be extended indefinitely.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}r r r l@{}}
+\toprule
+$n$ & $\binom n5$ & $f(n,5)$ & Construction\\
+\midrule
+10 & 252 & 256 & All five-element sets\\
+11 & 462 & 386 & One full family\\
+12 & 792 & 562 & Extend the family at $11$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\labelled{The finite data.} The accompanying file \code{PathFive.lean} contains pairs of decimal integer masks $(e,x)$ in the same convention as page 5. The list \code{five10} has all $252$ edges. The lists \code{level4} through \code{level0} give the following counts for the eleven-vertex example.
+\[
+\begin{array}{c|rrrrr|r}
+ d&4&3&2&1&0&\text{total}\\ \hline
+ \text{number of rows}&210&120&45&10&1&386
+\end{array}
+\]
+For example, the first row of level four is $(31,10)$. Its first five vertices alternate in color. The remaining six have the color of vertex four. Thus all four changes survive restriction to the edge.
+
+\labelled{Verification.} For each example check the support sizes and distinctness, and apply the two-orientation test on page 5. For eleven vertices check also, in level $d$, that the full word and the word read on the edge have $d$ changes. Comparisons between levels then follow from Section 2. The verifier in \code{PathExtend.lean} uses the equivalent endpoint inequalities with an extra color at each end. The lists are evaluated by Lean's kernel. A separate Python program tests all pairs directly.
+
+\labelled{All orders.} Restriction of the ten-vertex family gives all edges at smaller orders. For every $n\ge11$, Lemma 4 supplies a full family of four-element edges on $n$ vertices. Starting from the eleven-vertex example, repeatedly apply the extension on page 4. This gives a full family of five-element edges for each $n\ge11$, completing Theorem 1. \mend
+
+\topic{Reference and proof files}
+{\small \fs\ Z. Füredi and A. Sali, \emph{Some new bounds on partition critical hypergraphs}, European Journal of Combinatorics \textbf{33} (2012), 844--852. See Definition 6, Theorems 7--8 and Conjecture 14. Section 9 credits D. Soltész with $f(n,4)-1$ by personal communication. Section 11 treats repeated edges and varying sizes.
+
+This AI-assisted draft accompanies a Lean 4 project. \code{PathExact.lean} states the maximum in terms of the sets $E_i,A_i,C_i$. The general result on pages 1--4 is independent of the finite data. Historical priority awaits review.}
+\end{document}

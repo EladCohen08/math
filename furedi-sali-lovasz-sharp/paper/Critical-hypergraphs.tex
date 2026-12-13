@@ -1,0 +1,143 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scale=.90]{tgheros}
+\usepackage{microtype,graphicx,xcolor,fancyhdr}
+\usepackage[left=26mm,right=26mm,top=26mm,bottom=26mm,headheight=23pt,headsep=18pt,footskip=28pt]{geometry}
+\definecolor{ink}{HTML}{172B40}
+\definecolor{accent}{HTML}{174F91}
+\definecolor{soft}{HTML}{455D73}
+\definecolor{wash}{HTML}{EBF3FC}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=accent,
+ pdftitle={The maximum size of a critical hypergraph}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{accent}\textbf{Extremal combinatorics}\enspace\textcolor{soft}{/}\enspace Hypergraph coloring}
+\fancyhead[R]{\sffamily\small\color{soft}Research draft\enspace $\cdot$\enspace 12 December 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{soft}The maximum size of a critical hypergraph}
+\fancyfoot[R]{\sffamily\small\color{accent}\textbf{\thepage}\enspace\textcolor{soft}{/ 4}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .5pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.7pt}
+\linespread{1.083}\raggedbottom
+\newcommand{\topic}[1]{\par\addvspace{9pt}{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\heading}[1]{{\sffamily\bfseries\fontsize{20}{23}\selectfont #1\par}\nobreak}
+\newcommand{\labelled}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\mend}{\unskip\nobreak\hfill\textcolor{accent}{$\square$}}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{10pt}
+\colorbox{wash}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}#1\end{minipage}}\endgroup\par}
+\newcommand{\bl}{\href{https://math.haifa.ac.il/seva/Papers/blockset.pdf}{[BL]}}
+\newcommand{\fk}{\href{https://doi.org/10.1137/0605009}{[FK]}}
+\begin{document}\color{ink}
+\newcommand{\fs}{\href{https://users.renyi.hu/~furedi/PUBS3/furedi_209_sali_Partition-critical-hypergraphs.pdf\#page=2}{[FS]}}
+\newcommand{\lov}{\href{https://real-j.mtak.hu/5461/1/StudScientMath_11.pdf\#page=119}{[L]}}
+\newcommand{\toft}{\href{https://old.renyi.hu/bolyai_archivum/10-3.PDF\#page=374}{[T]}}
+\newcommand{\rs}{\href{https://doi.org/10.1002/jgt.20166}{[RS]}}
+{\sffamily\bfseries\fontsize{23}{26}\selectfont How large can a 3-critical hypergraph be?\par}
+\vspace{6pt}
+{\large Asymptotic sharpness of Lovász's incidence bound\par}
+
+\topic{1\quad The leading constant}
+A hypergraph is $r$-uniform if every edge consists of $r$ distinct vertices. It is \emph{3-critical} if it admits no coloring with two colors avoiding monochromatic edges, but every proper subhypergraph admits such a coloring. Write $t_r(n)$ for the maximum number of edges on exactly $n$ vertices, taking zero when the class is empty. Edges have no multiplicities.
+
+\boxit{\labelled{Theorem 1.} For every fixed integer $r\ge3$,
+\[
+             \boxed{\displaystyle\lim_{n\to\infty}
+             \frac{t_r(n)}{\binom n{r-1}}=1.}
+\]
+In particular the limsup asked about after Theorem 5 of Füredi and Sali \fs\ equals one. The exact finite maximum remains undetermined here.}
+
+Toft \toft\ constructed large critical hypergraphs and asked for the order of magnitude. Lovász \lov\ supplied the matching exponent through the upper bound $\binom n{r-1}$. Füredi and Sali \fs\ pointed out a barrier to improving the leading constant by their argument. All $r$-sets containing a common center form a star of nearly that size. For each edge one can color its vertices red and all remaining vertices blue, making just that edge monochromatic.
+
+The difficulty is that the star itself is two-colorable. Color the center red and all other vertices blue. Our construction keeps most of a star and adds constraints that make a monochromatic edge unavoidable. Crucially, each retained star edge can still be made the unique failure. Thus all of them survive passage to a minimal obstruction.
+
+\topic{The construction in the first case}
+For triples, arrange the data vertices in several disjoint square grids. A star edge joins the center to two cells from distinct grids. Give each grid a marker for every row and every column. Join each cell to its two markers by a triple. If a row and a column are blue, their cell must be red.
+
+Force this to happen in at least two grids. There will be a red star edge. Conversely, for any specified star edge, marking just the rows and columns of its two cells blue forces exactly the two red cells we want. The grids are large enough that their markers cost a vanishing fraction of the vertices.
+
+\newpage
+\heading{2\quad Making every transversal necessary}
+Write $d=r-1\ge2$. Call a coloring proper when both colors occur on each edge. For any set of edges with no proper coloring, call an edge \emph{necessary} if removing it permits a proper coloring. Every subfamily with no proper coloring contains every necessary edge.
+
+\boxit{\labelled{Lemma 2.} Fix integers $b\ge d\ge2$. There is a constant $c=c(b,d)$ such that for every integer $u\ge1$ there is a 3-critical $(d+1)$-uniform hypergraph on $N$ vertices with
+\[
+      bu^d\le N\le bu^d+cu,\qquad
+      |E|\ge\binom bd (u^d)^d .
+\]}
+
+\topic{Vertices and constraints}
+Use a center $a$, whose color we call red, and $b$ blocks of data. Block $i$ has vertices $x_{i,w}$ indexed by words $w\in[u]^d$, where $[u]=\{1,\ldots,u\}$. Give each block $d$ disjoint lists of fresh markers $M_{i,j}=\{m_{i,j,t}:t\in[u]\}$.
+
+\labelled{Stars.} Include $\{a\}\cup T$ for every choice $T$ of one datum from each of $d$ distinct blocks. There are $\binom bd(u^d)^d$ such edges.
+
+\labelled{Links.} For every datum include the edge
+\[
+       \{x_{i,w}\}\ \cup\ \{m_{i,j,w_j}:1\le j\le d\}.
+\]
+
+\labelled{Marker constraints.} For every $U\subseteq[b]$ of size $b-d+1$ and every $f:[b]\to[d]$, require a blue vertex in $\bigcup_{i\in U}M_{i,f(i)}$. Lemma 3 realizes these requirements by uniform edges with private auxiliary vertices. There are only $\binom b{d-1}d^b$ requirements, each on at most $bu$ vertices. With $b,d$ fixed, all extra vertices including the center and markers cost $O_{b,d}(u)$.
+
+\topic{Two opposite coloring arguments}
+At least $d$ blocks must have blue in every list. Otherwise choose $b-d+1$ failing blocks and an all-red list in each. In each successful block, pick a blue marker from each list. The word they specify has a red datum by its link. This forces a red star.
+
+For a specified star, color just its chosen data red, the other data blue, and exactly the markers of its chosen words blue. Every $U$ meets a chosen block, so all requirements extend. Each chosen datum has only blue markers. Each other datum has at least one red marker, since there is at most one chosen word per block. Every other star contains a blue datum. Thus the specified star is necessary.
+
+Minimize the uncolorable family and remove unused vertices. Every datum remains because it belongs to a star. Removing a vertex now removes an edge, so every proper subhypergraph is two-colorable. This proves Lemma 2.\mend
+
+\newpage
+\heading{3\quad Implementing the constraints}
+\labelled{Lemma 3.} Given a center $a$ and $m\ge1$ distinct terminals, a family of $r$-edges using $O_r(m)$ fresh vertices admits an extension of a prescribed coloring exactly when some terminal differs from $a$.
+
+\emph{Proof.} First implement the condition that a set $S$ of two or three vertices has both colors. Take a private pool of $2(r-1)$ vertices. Include all its $r$-sets and all extensions of $S$ to an $r$-set by pool vertices. A proper coloring balances the pool exactly. If $S$ is monochromatic it can be completed in that color. Otherwise any balanced pool works. In particular, two terminals can be forced to have opposite colors.
+
+To combine two entries $x,y$ of a list, introduce fresh $p,q$, require both colors on $\{x,y,p\}$ and force $q$ opposite $p$. Replace $x,y$ by $q$. When $x,y$ agree, $q$ is forced to their color. When they differ, either color of $q$ is possible. Thus an assignment with some blue entry can keep a blue entry, while all red stays all red. Repeat until one entry remains and force it opposite $a$. Each step uses $O_r(1)$ fresh vertices. Separate pools let all extensions be made simultaneously.\mend
+
+\topic{Obtaining exactly the prescribed order}
+\labelled{Lemma 4.} For $d\ge2$ one can increase the order of a 3-critical $(d+1)$-uniform hypergraph by $2d$ or $2d+1$ without decreasing its number of edges.
+
+\emph{Proof.} Choose $v$ on an edge $e$. Take a set $K=Z\sqcup Y$ of sizes $d+1,d$, either entirely fresh or sharing only $v\in Z$ with the old vertices. Fix a fresh $z\in Z$ and $y\in Y$. Replace $v$ in $e$ by $z$, add $\{v\}\cup Y$, and add all $(d+1)$-sets in $K$ except $Z$.
+
+A proper coloring on $K$ forces the majority color class to be exactly $Z$. Hence $v$ and $z$ agree by the edge $\{v\}\cup Y$. This contradicts the original obstruction. Every old edge other than $e$ is necessary, since its deletion coloring extends with $Z$ colored like $v$ and $Y$ oppositely. These old edges cover every old vertex. Indeed, a vertex of degree one in a critical graph could be recolored after deleting its sole edge.
+
+Every $(d+1)$-set $T$ of fresh vertices containing $y,z$ is necessary too. Start with a coloring proper off $e$, so $e$ is all red up to symmetry. Color $T$ blue and $K\setminus T$ red. Exactly $T$ fails, since the replacement contains $z$ and the added edge contains $y$. Such sets cover all fresh vertices because $d+1\ge3$. Minimizing therefore keeps every vertex and at least as many edges as before.\mend
+
+\newpage
+\heading{4\quad Passing to the limit}
+Put $a_0=2d$. Every gap $k\ge a_0^2$ can be filled by Lemma 4. Writing $k=a_0 q+s$ with $0\le s<a_0$ gives $q\ge s$ and
+\[
+                  k=(q-s)a_0+s(a_0+1).
+\]
+Consequently, for every fixed $b\ge d$ we can enlarge the constant $c$ of Lemma 2 by $a_0^2$ so that
+\[
+       t_{d+1}(n)\ge\binom bd (u^d)^d
+              \qquad\text{whenever }u\ge1,\quad n\ge bu^d+cu.
+\]
+Choose the largest such $u$. As $n$ grows, $u\to\infty$ and
+\[
+          b\le \frac{n}{u^d}<b(1+1/u)^d+\frac{c(u+1)}{u^d}\longrightarrow b .
+\]
+Here $d\ge2$ is essential. Thus
+\[
+  \liminf_{n\to\infty}\frac{t_{d+1}(n)}{\binom nd}
+        \ \ge\ \frac{d!\binom bd}{b^d}
+        \ =\ \prod_{i=0}^{d-1}\left(1-\frac{i}{b}\right).
+\]
+Only now let $b$ grow. The right side tends to one. This order of limits permits the large dependence of the marker cost on $b$.
+
+\topic{The upper bound of Lovász}
+Give each edge its incidence vector on the $d$-subsets of the ground set. For any chosen edge take a coloring proper after its deletion, so only that edge is monochromatic. Give a $d$-set with $j$ red vertices the rational weight $(-1)^j j!(d-j)!$. For a mixed edge with $s$ red vertices, the total weight of its faces is
+\[
+ s(-1)^{s-1}(s-1)!(d+1-s)!+
+ (d+1-s)(-1)^s s!(d-s)!=0.
+\]
+For a monochromatic edge the sum is nonzero. We have separated each vector from the span of the others, giving at most $\binom nd$ edges \lov. This completes Theorem 1.\mend
+
+\topic{Sources and verification}
+{\footnotesize\raggedright\setlength{\parskip}{3pt}
+\toft\ B. Toft, \emph{On colour-critical hypergraphs}, Infinite and Finite Sets, III (1975), 1445--1457. Theorem 6 and Problem 2. \lov\ L. Lovász, \emph{Chromatic number of hypergraphs and linear algebra}, Studia Sci. Math. Hungar. 11 (1976), 113--114.\par
+\rs\ V. Rödl and M. Siggers, \emph{Color critical hypergraphs with many edges}, J. Graph Theory 53 (2006), 56--74. Earlier color constraints and order adjustments under restrictions on repeated subsets.\par
+\fs\ Z. Füredi and A. Sali, \emph{Some new bounds on partition critical hypergraphs}, European J. Combin. 33 (2012), 844--852. See Definition 1, Problem 2 and the paragraph after Theorem 5.\par
+AI-assisted draft. See \texttt{Toft.critical\_iff}, \texttt{Toft.maximum\_spec}, \texttt{Toft.toft\_limit} and \texttt{Toft.near\_lovasz} in the Lean project. Priority and external peer review remain open.\par}
+\end{document}
